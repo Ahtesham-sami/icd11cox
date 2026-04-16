@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>MCCOD ICD-11 Form</title>
+
+<link rel="stylesheet" href="https://icdcdn.who.int/embeddedct/icd11ect-1.8.css">
+
+<style>
+body { font-family: Arial; padding: 20px; }
+table { width:100%; border-collapse: collapse; }
+th, td { border:1px solid #ccc; padding:8px; }
+input { width:100%; padding:6px; }
+</style>
+
+</head>
+
+<body>
+
+<h3>Medical Certificate of Cause of Death</h3>
+
+<table>
+<tr>
+<th>Condition</th>
+<th>ICD-11</th>
+<th>Time</th>
+<th>Underlying</th>
+</tr>
+
+<!-- ROW TEMPLATE -->
+<script>
+function createRow(id, label){
+  return `
+<tr>
+<td><input type="text" placeholder="${label} (Free Text)"></td>
+<td>
+<input type="text" class="ctw-input" data-ctw-ino="${id}" placeholder="Search ICD-11">
+<div class="ctw-window" data-ctw-ino="${id}"></div>
+</td>
+<td><input type="text" placeholder="Time"></td>
+<td><input type="checkbox"></td>
+</tr>`;
+}
+</script>
+
+<tbody id="tableBody"></tbody>
+
+</table>
+
+<script>
+document.getElementById("tableBody").innerHTML =
+  createRow(1,"A") +
+  createRow(2,"B") +
+  createRow(3,"C") +
+  createRow(4,"D") +
+  createRow(5,"Other");
+</script>
+
+<script src="https://icdcdn.who.int/embeddedct/icd11ect-1.8.js"></script>
+
+<script>
+const mySettings = {
+  apiServerUrl: "https://icd11restapi-developer-test.azurewebsites.net"
+};
+
+ECT.Handler.configure(mySettings);
+
+// ✅ FIX: capture selection properly
+document.addEventListener("ctw.select", function(e) {
+  const input = document.activeElement;
+
+  if (input && input.classList.contains("ctw-input")) {
+    input.value = e.detail.title + " (" + e.detail.code + ")";
+  }
+});
+</script>
+
+</body>
+</html>
